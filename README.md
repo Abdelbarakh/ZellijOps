@@ -12,6 +12,12 @@
 
 **[Engineering quality](#engineering-quality) · [Architecture](#architecture) · [CI/CD flow](#delivery-flow) · [Quick install](#quick-install) · [Incident runbook](docs/RUNBOOK.md) · [Security](SECURITY.md) · [Learning checklist](docs/LEARNING.md)**
 
+## Public interactive workbench
+
+[Open ZellijOps](https://abdelbarakh.github.io/ZellijOps/) · [Engineering case study](https://abdelbarakh.github.io/case-studies/zellijops/)
+
+The Pages edition measures real browser HTTP probes to a static health resource, and includes a clearly labeled simulated rollback exercise and links to recorded CI evidence. The actual Python service, Docker and Kubernetes lab remain runnable locally. The static files in `demo/` are mirrored to the Zellij Studio Pages repository; test them with `python tests/pages_smoke.py` after installing Playwright and Chromium.
+
 ## Problem and scope
 
 A deployment pipeline is only convincing when it tests a real workload and shows how to recover from failure. ZellijOps provides a dependency-free Python HTTP service, a responsive live operations dashboard, Prometheus instrumentation and a learning-oriented delivery pipeline. It is not a production platform or commercial SLA.
