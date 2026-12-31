@@ -1,0 +1,21 @@
+services:
+  catalog:
+    build: {context: ../.., dockerfile: v2/deploy/Dockerfile}
+    command: ["catalog","--host","0.0.0.0","--port","8082"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+  worker:
+    build: {context: ../.., dockerfile: v2/deploy/Dockerfile}
+    command: ["worker","--host","0.0.0.0","--port","8083"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+  gateway:
+    build: {context: ../.., dockerfile: v2/deploy/Dockerfile}
+    command: ["gateway","--host","0.0.0.0","--port","8081"]
+    environment: {CATALOG_URL: "http://catalog:8082", WORKER_URL: "http://worker:8083"}
+    ports: ["127.0.0.1:8081:8081"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]

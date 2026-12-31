@@ -1,0 +1,28 @@
+name: V2 service resilience
+on:
+  push:
+    paths: ['v2/**', '.github/workflows/v2.yml']
+  pull_request:
+    paths: ['v2/**', '.github/workflows/v2.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s v2/tests -v
+      - run: node --check v2/web/app.js
+      - run: |
+          docker compose -f v2/deploy/compose.yaml up -d --build
+          trap 'docker compose -f v2/deploy/compose.yaml down' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8081/api/status && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8081/api/status
+          docker compose -f v2/deploy/compose.yaml stop worker
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8081/api/status)" = 503
+          docker compose -f v2/deploy/compose.yaml start worker
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8081/api/status && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8081/api/status
