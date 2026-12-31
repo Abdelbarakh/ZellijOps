@@ -1,0 +1,26 @@
+# Optional: apply only to an existing Argo CD LAB installation after you have
+# published an image and replaced the example tag in the parameter below.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: zellijops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Abdelbarakh/ZellijOps.git
+    targetRevision: main
+    path: deploy/helm/zellijops
+    helm:
+      parameters:
+        - name: image.repository
+          value: ghcr.io/abdelbarakh/zellijops
+        - name: image.tag
+          value: "REPLACE_WITH_VERIFIED_SHA_TAG"
+        - name: image.pullPolicy
+          value: IfNotPresent
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: zellijops
+  syncPolicy:
+    syncOptions: ["CreateNamespace=true"]

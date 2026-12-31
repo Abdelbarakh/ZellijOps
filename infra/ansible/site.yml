@@ -1,0 +1,22 @@
+---
+- name: Render local lab configuration without privilege escalation
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    lab_dir: "{{ lookup('env', 'HOME') }}/.zellijops"
+    lab_host: "127.0.0.1"
+    lab_port: 8080
+  tasks:
+    - name: Ensure lab configuration folder exists
+      ansible.builtin.file:
+        path: "{{ lab_dir }}"
+        state: directory
+        mode: "0700"
+    - name: Write local service environment
+      ansible.builtin.copy:
+        dest: "{{ lab_dir }}/service.env"
+        mode: "0600"
+        content: |
+          HOST={{ lab_host }}
+          PORT={{ lab_port }}

@@ -1,0 +1,13 @@
+groups:
+  - name: service
+    rules:
+      - alert: ZellijOpsTargetDown
+        expr: up{job="zellijops"} == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: "Service scrape has failed for 30 seconds"}
+      - alert: ZellijOpsErrors
+        expr: sum(rate(zellijops_http_requests_total{status=~"5.."}[5m])) > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "Service has recorded 5xx responses"}

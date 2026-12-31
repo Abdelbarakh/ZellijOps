@@ -1,0 +1,12 @@
+.git
+.github
+infra
+deploy
+monitoring
+tests
+docs
+assets
+__pycache__
+**/__pycache__
+.env
+*.tfstate*

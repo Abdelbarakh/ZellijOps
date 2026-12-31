@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: ZellijOps
+    folder: ZellijOps
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

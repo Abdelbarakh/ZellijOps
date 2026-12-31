@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ZellijOps | Service Observatory</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><a class="brand" href="/"><img src="/logo.svg" alt="" width="42" height="42"><span>ZellijOps<small>Service observatory</small></span></a><span id="connection" role="status" class="state">Connecting</span></header>
+<main><section class="intro"><div><p class="eyebrow">LIVE SERVICE / LOCAL LAB</p><h1>Know what is running.</h1><p>Inspect the actual HTTP service, its health and its measured requests.</p></div><button id="probe">Run service probe</button></section>
+<section class="metrics" aria-label="Service metrics">
+<article><label>Uptime</label><strong id="uptime">—</strong><small>Current process</small></article>
+<article><label>Requests</label><strong id="requests">—</strong><small>Health and service calls</small></article>
+<article><label>Mean latency</label><strong id="latency">—</strong><small>Measured handler time</small></article>
+<article><label>Errors</label><strong id="errors">—</strong><small>HTTP responses ≥ 400</small></article></section>
+<section class="workspace"><article class="chart"><h2>Probe latency</h2><p>Last 40 service probes · measured on this process</p><div id="chart" class="plot" role="img" aria-label="No probes yet"><p>Run a probe to start collecting observations.</p></div><div class="legend"><span>Oldest</span><span id="peak">Peak: —</span><span>Latest</span></div></article>
+<article class="topology"><h2>Service path</h2><p>Live endpoints in the running process.</p><div class="node"><b>HTTP service</b><span id="version">—</span></div><div class="wire"></div><div class="node"><b>Health / readiness</b><span><a href="/healthz">healthz</a> · <a href="/readyz">readyz</a></span></div><div class="wire"></div><div class="node"><b>Telemetry exporter</b><a href="/metrics">Prometheus metrics</a></div></article></section>
+<section class="routes"><h2>Request ledger</h2><p>Bounded route labels; dashboard and metrics polling are excluded.</p><div class="table-wrap"><table><thead><tr><th>Route</th><th>Status</th><th>Count</th></tr></thead><tbody id="ledger"><tr><td colspan="3">Waiting for observations</td></tr></tbody></table></div></section>
+<footer>Learning lab · no production SLA · values reset on restart</footer></main></body></html>
